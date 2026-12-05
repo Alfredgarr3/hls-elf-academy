@@ -1199,7 +1199,7 @@ body {
     <!-- Post-grad actions -->
     <div class="cacts" id="cacts" style="display:none;">
       <button class="btn btn-gold btn-full" onclick="printCertificate()">Save &amp; Print Certificate &#127891;</button>
-      <button class="btn btn-green btn-full" onclick="toast('Share with #HLSElfAcademy!')">Share &#128279;</button>
+      <button class="btn btn-green btn-full" onclick="printCertificate('share')">Email / Share Certificate &#9993;&#65039;</button>
       <button class="btn btn-out btn-full" onclick="goTo('sm')">Back to Elf Academy</button>
     </div>
   </div>
@@ -1459,6 +1459,7 @@ function tab(t) {
 ═══════════════════════════════════════════ */
 function updateUI() {
   renderHunt();
+  { const tc = document.getElementById('tcw'); if (tc && !tc.innerHTML.trim() && S.ti < TQ.length) renderT(); }
   const g = S.status === 'graduated';
   document.getElementById('barn').textContent = S.elfName || S.name || 'Elf Academy';
   document.getElementById('bare').textContent = g ? `"${S.name}"` : 'Training in progress\u2026';
@@ -1880,7 +1881,7 @@ function updateCert() {
 /* ═══════════════════════════════════════════
    PRINT CERTIFICATE GENERATOR
 ═══════════════════════════════════════════ */
-function printCertificate() {
+function printCertificate(mode) {
   const img = document.querySelector('#cpaper img');
   const elfName = S.elfName || '', nm = `"${displayName()}"`;
   const draw = () => {
@@ -1896,11 +1897,33 @@ function printCertificate() {
       ctx.fillText(nm, W * 0.555, H * 0.633);
       cv.toBlob(b => {
         if (!b) { toast('Screenshot the certificate to save it!'); return; }
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(b);
-        a.download = 'ElfAcademy-Certificate-' + (S.name || 'Elf').replace(/[^a-z0-9]+/gi, '-') + '.png';
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+        const fn = 'ElfAcademy-Certificate-' + (S.name || 'Elf').replace(/[^a-z0-9]+/gi, '-') + '.png';
+        const download = () => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(b); a.download = fn;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+        };
+        if (mode === 'share') {
+          const who = S.elfName || 'My elf';
+          const msg = who + ' graduated from Elf Academy at Holiday Light Spectacular 2026! #HLSElfAcademy';
+          const viaEmail = () => {
+            download();
+            toast('Certificate saved \u2014 attach it to the email!');
+            setTimeout(() => { location.href = 'mailto:?subject=' + encodeURIComponent('My Elf Academy Certificate') + '&body=' + encodeURIComponent(msg + '\n\n(Attach the certificate picture that was just saved.)'); }, 900);
+          };
+          try {
+            const file = new File([b], fn, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], title: 'My Elf Academy Certificate', text: msg })
+                .catch(e => { if (!e || e.name !== 'AbortError') viaEmail(); });
+              return;
+            }
+          } catch (e) {}
+          viaEmail();
+          return;
+        }
+        download();
         toast('Certificate saved! \u2728');
       }, 'image/png');
     } catch (e) { toast('Screenshot the certificate to save it!'); }
