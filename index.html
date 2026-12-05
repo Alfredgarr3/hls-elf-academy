@@ -1546,24 +1546,24 @@ function showPin(id) {
    TRIVIA
 ═══════════════════════════════════════════ */
 const TQ = [
-  { q:"What is Santa's most famous expression?",
-    opts:["Bah humbug!","Ho ho ho!","Merry merry!","Jolly jolly!"], c:1,
-    ex:"Santa\u2019s trademark laugh is \u201cHo ho ho!\u201d \u2014 it\u2019s been his greeting for hundreds of years!" },
-  { q:"How many reindeer does Santa have in total (including Rudolph)?",
-    opts:["7","8","9","10"], c:2,
-    ex:"9 reindeer: Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen, and Rudolph!" },
-  { q:"What do elves make in Santa's workshop?",
-    opts:["Cookies","Toys & gifts","Snowflakes","Christmas cards"], c:1,
-    ex:"Santa\u2019s elves work year-round crafting toys and gifts for children all around the world!" },
-  { q:"What do you traditionally leave out for Santa on Christmas Eve?",
-    opts:["Pie and juice","Cookies and milk","Carrots and water","Cake and eggnog"], c:1,
-    ex:"Cookies and milk! And don\u2019t forget carrots for the reindeer \u2014 they fly a long way!" },
-  { q:"Where does Santa Claus live?",
-    opts:["Antarctica","Iceland","The North Pole","Alaska"], c:2,
-    ex:"Santa lives at the North Pole with Mrs. Claus, his elves, and the famous reindeer!" },
-  { q:"What makes Rudolph special among all the reindeer?",
-    opts:["He flies fastest","He has a glowing red nose","He wears a hat","He is the biggest"], c:1,
-    ex:"Rudolph\u2019s bright red nose glows and guided Santa\u2019s sleigh on a foggy Christmas Eve!" },
+  { q:"Which TWO of these are names of Santa’s reindeer?",
+    opts:["Sparky and Comet","Frosty and Cupid","Comet and Cupid","Jingle and Dasher"], c:2,
+    ex:"Comet and Cupid! The full team is Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Blitzen — and Rudolph!" },
+  { q:"Which of these is NOT one of Santa’s reindeer?",
+    opts:["Blitzen","Frosty","Dasher","Donner"], c:1,
+    ex:"Frosty is a snowman, not a reindeer! He’s the jolly guy who came to life when a magic hat was placed on his head." },
+  { q:"In the song “The Twelve Days of Christmas,” what did my true love give to me on the first day?",
+    opts:["Five golden rings","A partridge in a pear tree","Two turtle doves","Three French hens"], c:1,
+    ex:"A partridge in a pear tree! The golden rings don’t come until day five." },
+  { q:"Who is the grumpy green character who tried to steal Christmas?",
+    opts:["The Grinch","Scrooge","Jack Frost","The Abominable Snowman"], c:0,
+    ex:"The Grinch! But his heart grew three sizes when he learned that Christmas means more than presents." },
+  { q:"What three gifts did the Wise Men bring to baby Jesus?",
+    opts:["Toys, candy, and books","Gold, frankincense, and myrrh","Silver, bread, and wine","Sheep, wool, and honey"], c:1,
+    ex:"Gold, frankincense, and myrrh! They followed a bright star all the way to Bethlehem." },
+  { q:"What do many families put at the very top of their Christmas tree?",
+    opts:["A pumpkin","A snowball","A star or an angel","A cookie"], c:2,
+    ex:"A star or an angel! The star reminds us of the Bethlehem star, and the angel watches over the tree." }
 ];
 
 function renderT() {
@@ -1775,8 +1775,9 @@ function renderHunt() {
 
 function renderMapList() {
   const r = document.getElementById('maplist'); if (!r) return;
-  r.innerHTML = MISSIONS.map(m => `<div class="mrow"><div class="mnum">${m.map || ''}</div><div><div class="mt">${m.name}</div><div class="mw">${m.where || ''}</div></div>${huntDone(m.id) ? '<div class="mck">&#10003;</div>' : ''}</div>`).join('');
+  r.innerHTML = MISSIONS.map(m => `<div class="mrow" style="cursor:pointer;" onclick="huntGo('${m.id}')"><div class="mnum">${m.map || ''}</div><div><div class="mt">${m.name}</div><div class="mw">${m.where || ''}</div></div>${huntDone(m.id) ? '<div class="mck">&#10003;</div>' : '<div class="mck" style="color:var(--gold)">&#8250;</div>'}</div>`).join('');
 }
+function huntGo(id){tab('frames');setTimeout(()=>{const e=document.getElementById('hm-'+id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});},60);}
 let mapZ = 1;
 function mapZoom(d) {
   const box = document.getElementById('mapbox'), img = document.getElementById('mapimg'); if (!box || !img) return;
