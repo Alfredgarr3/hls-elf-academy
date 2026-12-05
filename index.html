@@ -986,6 +986,7 @@ body {
           <div class="cticon">&#128274;</div>
           <div class="cttitle">Official Elf Certificate</div>
           <div class="ctsub">Official Elf Credentials Awaiting Santa's Approval&hellip;</div>
+      <button class="btn btn-red" style="margin-top:14px;" onclick="goTo('ssp')">Santa's Approval &#127877;</button>
         </div>
       </div>
       <div class="eb" style="margin-top:22px;">During Your Academy</div>
@@ -1476,7 +1477,8 @@ function updateUI() {
   } else {
     tb.innerHTML = `<div class="cticon">&#128274;</div>
       <div class="cttitle">Official Elf Certificate</div>
-      <div class="ctsub">Official Elf Credentials Awaiting Santa's Approval&hellip;</div>`;
+      <div class="ctsub">Official Elf Credentials Awaiting Santa's Approval&hellip;</div>
+      <button class="btn btn-red" style="margin-top:14px;" onclick="goTo('ssp')">Santa's Approval &#127877;</button>`;
   }
 
   // Activity grid locks
